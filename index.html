@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal do Colaborador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">EC</span>
+      <div>
+        <strong>Empresa Conecta</strong>
+        <small>Portal do Colaborador</small>
+      </div>
+    </div>
+    <nav class="menu" aria-label="Menu principal">
+      <button class="menu-btn active" data-target="noticias">Notícias</button>
+      <button class="menu-btn" data-target="holerites">Holerites</button>
+      <button class="menu-btn" data-target="solicitacoes">Férias e Folgas</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="noticias" class="panel active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Comunicados Internos</p>
+          <h1>Notícias e informativos da empresa</h1>
+          <p class="lead">Central única para novidades, eventos, campanhas e avisos importantes para os colaboradores.</p>
+        </div>
+        <div class="hero-card">
+          <h3>Destaque da Semana</h3>
+          <p id="highlight-title">Carregando...</p>
+          <small id="highlight-date"></small>
+        </div>
+      </div>
+
+      <div class="news-grid" id="news-list"></div>
+    </section>
+
+    <section id="holerites" class="panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Financeiro</p>
+          <h2>Holerites / Folhas de pagamento</h2>
+        </div>
+        <div class="filters">
+          <select id="ano-filter" aria-label="Filtrar por ano">
+            <option value="all">Todos os anos</option>
+          </select>
+          <select id="mes-filter" aria-label="Filtrar por mês">
+            <option value="all">Todos os meses</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="payslip-grid" id="payslip-list"></div>
+    </section>
+
+    <section id="solicitacoes" class="panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Autoatendimento</p>
+          <h2>Solicitação de férias e folgas</h2>
+        </div>
+      </div>
+
+      <div class="request-layout">
+        <form id="request-form" class="request-form">
+          <h3>Nova solicitação</h3>
+
+          <label for="tipo">Tipo</label>
+          <select id="tipo" required>
+            <option value="">Selecione</option>
+            <option value="Férias">Férias</option>
+            <option value="Folga">Folga</option>
+          </select>
+
+          <div class="field-row">
+            <div>
+              <label for="inicio">Data início</label>
+              <input id="inicio" type="date" required />
+            </div>
+            <div>
+              <label for="fim">Data fim</label>
+              <input id="fim" type="date" required />
+            </div>
+          </div>
+
+          <label for="motivo">Motivo/observação</label>
+          <textarea id="motivo" rows="4" placeholder="Descreva informações úteis para aprovação"></textarea>
+
+          <label for="substituto">Quem cobre suas atividades?</label>
+          <input id="substituto" type="text" placeholder="Nome do colaborador" required />
+
+          <button type="submit" class="primary-btn">Enviar solicitação</button>
+        </form>
+
+        <div class="request-history">
+          <h3>Minhas solicitações</h3>
+          <div id="request-list" class="timeline"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
