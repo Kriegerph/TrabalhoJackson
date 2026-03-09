@@ -23,9 +23,9 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: radial-gradient(circle at 8% 10%, #fff5d8 0%, transparent 30%),
-    radial-gradient(circle at 95% 3%, #d8f8f2 0%, transparent 35%),
-    var(--bg);
+  background:
+    radial-gradient(circle at 8% 10%, #fff5d8 0%, transparent 30%),
+    radial-gradient(circle at 95% 3%, #d8f8f2 0%, transparent 35%), var(--bg);
   color: var(--text);
   font-family: "Manrope", "Segoe UI", sans-serif;
 }
@@ -219,7 +219,10 @@ h3 {
 }
 
 .news-card {
+  display: flex;
+  flex-direction: column;
   padding: 18px;
+  height: 100%;
   border-top: 6px solid #d1fae5;
   transition: transform 0.22s ease;
 }
@@ -228,7 +231,13 @@ h3 {
   transform: translateY(-3px);
 }
 
+.news-card p {
+  margin-bottom: 0;
+}
+
 .news-date {
+  margin-top: auto;
+  padding-top: 16px;
   font-size: 0.84rem;
   color: var(--muted);
 }
@@ -324,6 +333,7 @@ textarea:focus {
 .primary-btn {
   background: linear-gradient(145deg, #0f766e, #0d9488);
   color: #fff;
+  margin-top: 25px;
 }
 
 .primary-btn:hover {

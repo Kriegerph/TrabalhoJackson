@@ -3,33 +3,61 @@ const newsData = [
     title: "Programa de capacitação 2026 abre inscrições",
     category: "Treinamento",
     date: "2026-03-02",
-    content: "Estão abertas as inscrições para cursos técnicos e comportamentais com vagas em todos os setores."
+    content:
+      "Estão abertas as inscrições para cursos técnicos e comportamentais com vagas em todos os setores.",
   },
   {
     title: "Campanha de saúde e bem-estar no dia 12/03",
     category: "Qualidade de Vida",
     date: "2026-02-27",
-    content: "Ação com atendimento preventivo, orientação nutricional e atividades físicas no auditório central."
+    content:
+      "Ação com atendimento preventivo, orientação nutricional e atividades físicas no auditório central.",
   },
   {
     title: "Atualização de política de reembolso",
     category: "RH",
     date: "2026-02-20",
-    content: "Novo fluxo digital para envio e aprovação de reembolsos já está ativo para toda a empresa."
+    content:
+      "Novo fluxo digital para envio e aprovação de reembolsos já está ativo para toda a empresa.",
   },
   {
     title: "Resultado da pesquisa de clima organizacional",
     category: "Gestão",
     date: "2026-02-15",
-    content: "O índice geral subiu 8%, com destaque para reconhecimento e desenvolvimento profissional."
-  }
+    content:
+      "O índice geral subiu 8%, com destaque para reconhecimento e desenvolvimento profissional.",
+  },
 ];
 
 const payslipData = [
-  { month: "Janeiro", monthNum: 1, year: 2026, netValue: "R$ 4.850,00", status: "Disponível" },
-  { month: "Dezembro", monthNum: 12, year: 2025, netValue: "R$ 4.790,00", status: "Disponível" },
-  { month: "Novembro", monthNum: 11, year: 2025, netValue: "R$ 4.790,00", status: "Disponível" },
-  { month: "Outubro", monthNum: 10, year: 2025, netValue: "R$ 4.620,00", status: "Disponível" }
+  {
+    month: "Janeiro",
+    monthNum: 1,
+    year: 2026,
+    netValue: "R$ 4.850,00",
+    status: "Disponível",
+  },
+  {
+    month: "Dezembro",
+    monthNum: 12,
+    year: 2025,
+    netValue: "R$ 4.790,00",
+    status: "Disponível",
+  },
+  {
+    month: "Novembro",
+    monthNum: 11,
+    year: 2025,
+    netValue: "R$ 4.790,00",
+    status: "Disponível",
+  },
+  {
+    month: "Outubro",
+    monthNum: 10,
+    year: 2025,
+    netValue: "R$ 4.620,00",
+    status: "Disponível",
+  },
 ];
 
 const requestData = [
@@ -38,15 +66,15 @@ const requestData = [
     start: "2026-02-14",
     end: "2026-02-14",
     reason: "Compensação de horas extras",
-    status: "Aprovado"
+    status: "Aprovado",
   },
   {
     type: "Férias",
     start: "2025-12-22",
     end: "2026-01-05",
     reason: "Férias anuais",
-    status: "Aprovado"
-  }
+    status: "Aprovado",
+  },
 ];
 
 const menuButtons = document.querySelectorAll(".menu-btn");
@@ -63,7 +91,7 @@ const fmtDate = (date) =>
   new Date(date + "T00:00:00").toLocaleDateString("pt-BR", {
     day: "2-digit",
     month: "long",
-    year: "numeric"
+    year: "numeric",
   });
 
 const showToast = (message) => {
@@ -77,10 +105,14 @@ const showToast = (message) => {
 
 const renderNews = () => {
   newsList.innerHTML = "";
-  const sorted = [...newsData].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const sorted = [...newsData].sort(
+    (a, b) => new Date(b.date) - new Date(a.date),
+  );
   const highlight = sorted[0];
   document.getElementById("highlight-title").textContent = highlight.title;
-  document.getElementById("highlight-date").textContent = fmtDate(highlight.date);
+  document.getElementById("highlight-date").textContent = fmtDate(
+    highlight.date,
+  );
 
   sorted.forEach((item) => {
     const card = document.createElement("article");
@@ -96,7 +128,9 @@ const renderNews = () => {
 };
 
 const renderYearFilter = () => {
-  const years = [...new Set(payslipData.map((p) => p.year))].sort((a, b) => b - a);
+  const years = [...new Set(payslipData.map((p) => p.year))].sort(
+    (a, b) => b - a,
+  );
   years.forEach((year) => {
     const option = document.createElement("option");
     option.value = String(year);
@@ -106,7 +140,9 @@ const renderYearFilter = () => {
 };
 
 const renderMonthFilter = () => {
-  const months = [...new Set(payslipData.map((p) => p.monthNum))].sort((a, b) => a - b);
+  const months = [...new Set(payslipData.map((p) => p.monthNum))].sort(
+    (a, b) => a - b,
+  );
   months.forEach((monthNum) => {
     const item = payslipData.find((p) => p.monthNum === monthNum);
     const option = document.createElement("option");
@@ -128,7 +164,8 @@ const renderPayslips = () => {
 
   payslipList.innerHTML = "";
   if (!filtered.length) {
-    payslipList.innerHTML = "<p>Nenhum holerite encontrado para esse filtro.</p>";
+    payslipList.innerHTML =
+      "<p>Nenhum holerite encontrado para esse filtro.</p>";
     return;
   }
 
@@ -156,7 +193,9 @@ const statusClass = (status) => {
 
 const renderRequests = () => {
   requestList.innerHTML = "";
-  const sorted = [...requestData].sort((a, b) => new Date(b.start) - new Date(a.start));
+  const sorted = [...requestData].sort(
+    (a, b) => new Date(b.start) - new Date(a.start),
+  );
   sorted.forEach((r) => {
     const item = document.createElement("article");
     item.className = "timeline-item";
@@ -201,7 +240,7 @@ const setupRequestForm = () => {
       start,
       end,
       reason: reason || `Cobertura definida por ${replacement}`,
-      status: "Em análise"
+      status: "Em análise",
     });
 
     renderRequests();
